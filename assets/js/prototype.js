@@ -1,6 +1,9 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#main-nav');
 const compactNav = window.matchMedia('(max-width: 60em)');
+const activeNavLabel = nav.querySelector('a[aria-current="page"] .nav-label');
+const reducedNavMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let navUnderlineMotion;
 
 function setMenuOpen(open) {
   nav.classList.toggle('is-open', open);
@@ -24,10 +27,213 @@ document.addEventListener('click', event => {
   if (!nav.contains(event.target) || event.target.closest('a[href]')) setMenuOpen(false);
 });
 
+if (activeNavLabel?.animate && window.KeyframeEffect && 'pseudoElement' in KeyframeEffect.prototype) {
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    const label = link?.querySelector('.nav-label');
+    if (!label || event.defaultPrevented || event.button !== 0 ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+    if (label === activeNavLabel || compactNav.matches || reducedNavMotion.matches) {
+      navUnderlineMotion?.cancel();
+      navUnderlineMotion = null;
+      return;
+    }
+
+    const currentBounds = activeNavLabel.getBoundingClientRect();
+    const targetBounds = label.getBoundingClientRect();
+    const { left, right, backgroundColor } = getComputedStyle(activeNavLabel, '::after');
+    const targetAccent = getComputedStyle(label).getPropertyValue('--nav-accent').trim();
+
+    navUnderlineMotion?.cancel();
+    const motion = activeNavLabel.animate([
+      { left, right, backgroundColor },
+      {
+        left: `${targetBounds.left - currentBounds.left}px`,
+        right: `${currentBounds.right - targetBounds.right}px`,
+        backgroundColor: targetAccent,
+      },
+    ], { pseudoElement: '::after', duration: 220, easing: 'ease-in-out', fill: 'forwards' });
+    navUnderlineMotion = motion;
+
+    // Each menu link loads a new document, so finish the slide before leaving.
+    event.preventDefault();
+    motion.onfinish = () => {
+      if (navUnderlineMotion === motion) window.location.assign(link.href);
+    };
+  });
+}
+
 compactNav.addEventListener('change', () => setMenuOpen(false));
 window.addEventListener('pageshow', event => {
-  if (event.persisted) setMenuOpen(false);
+  if (!event.persisted) return;
+  setMenuOpen(false);
+  navUnderlineMotion?.cancel();
+  navUnderlineMotion = null;
 });
+
+const imageHover = window.matchMedia('(hover: hover)');
+let hoveredImageCard = null;
+let imagePointer;
+
+function setImageCardHover(card) {
+  if (hoveredImageCard === card) return;
+  hoveredImageCard?.classList.remove('is-image-hovered');
+  hoveredImageCard = card;
+  hoveredImageCard?.classList.add('is-image-hovered');
+}
+
+function updateImageCardHover(target, { x, y }) {
+  const card = target?.closest('.image-card');
+  if (card) {
+    setImageCardHover(card);
+    return;
+  }
+  if (!hoveredImageCard) return;
+
+  // Keep the card hovered as its lower edge lifts away from the pointer.
+  const { left, right, bottom } = hoveredImageCard.getBoundingClientRect();
+  const transform = getComputedStyle(hoveredImageCard).transform;
+  const lift = transform === 'none' ? 0 : -new DOMMatrixReadOnly(transform).m42;
+  if (x < left || x > right || y < bottom || y > bottom + lift) setImageCardHover(null);
+}
+
+document.addEventListener('pointermove', event => {
+  if (!imageHover.matches || event.pointerType === 'touch') return;
+  imagePointer = { x: event.clientX, y: event.clientY };
+  updateImageCardHover(event.target, imagePointer);
+});
+
+window.addEventListener('scroll', () => {
+  if (hoveredImageCard) updateImageCardHover(document.elementFromPoint(imagePointer.x, imagePointer.y), imagePointer);
+}, { passive: true });
+document.documentElement.addEventListener('pointerleave', () => setImageCardHover(null));
+imageHover.addEventListener('change', () => setImageCardHover(null));
+
+let pressedControl = null;
+
+function clearControlPress() {
+  pressedControl?.element.classList.remove('is-pressed');
+  pressedControl = null;
+}
+
+document.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  const element = event.target.closest('.button, .add-button, .text-link, .filters button');
+  if (!element) return;
+  clearControlPress();
+  pressedControl = { element, pointerId: event.pointerId };
+  element.classList.add('is-pressed');
+});
+
+function releaseControlPointer(event) {
+  if (pressedControl?.pointerId === event.pointerId) clearControlPress();
+}
+
+document.addEventListener('pointerup', releaseControlPointer);
+document.addEventListener('pointercancel', releaseControlPointer);
+document.documentElement.addEventListener('pointerleave', clearControlPress);
+window.addEventListener('blur', clearControlPress);
+
+function enhanceCatalogueSort(select) {
+  const control = select.closest('.sort');
+  const trigger = control.querySelector('.sort-toggle');
+  const label = trigger.querySelector('.sort-value');
+  const menu = control.querySelector('.sort-options');
+  const header = document.querySelector('.site-header');
+
+  const options = Array.from(select.options, source => {
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.className = 'sort-option';
+    option.tabIndex = -1;
+    option.setAttribute('role', 'option');
+    option.textContent = source.textContent;
+    option.addEventListener('click', () => {
+      select.value = source.value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      closeMenu(true);
+    });
+    return option;
+  });
+  menu.replaceChildren(...options);
+
+  function syncSelection() {
+    label.textContent = select.selectedOptions[0]?.textContent ?? '';
+    options.forEach((option, index) => option.setAttribute('aria-selected', String(index === select.selectedIndex)));
+  }
+
+  function positionMenu() {
+    if (menu.hidden) return;
+    const gap = parseFloat(getComputedStyle(control).getPropertyValue('--sort-menu-gap'));
+    const { top, bottom } = trigger.getBoundingClientRect();
+    const above = top - header.getBoundingClientRect().bottom - gap;
+    const below = window.innerHeight - bottom - gap;
+    const opensAbove = menu.scrollHeight + 2 > below && above > below;
+    control.classList.toggle('sort-opens-up', opensAbove);
+    menu.style.maxHeight = `${Math.max(0, opensAbove ? above : below)}px`;
+  }
+
+  function openMenu() {
+    menu.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    positionMenu();
+    (options[select.selectedIndex] ?? options[0]).focus();
+  }
+
+  function closeMenu(restoreFocus = false) {
+    if (restoreFocus) trigger.focus({ preventScroll: true });
+    menu.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+  }
+
+  trigger.addEventListener('click', () => {
+    if (menu.hidden) openMenu();
+    else closeMenu();
+  });
+
+  control.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.hidden) {
+      event.preventDefault();
+      closeMenu(true);
+      return;
+    }
+    if (event.target === trigger) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        openMenu();
+      }
+      return;
+    }
+
+    const current = options.indexOf(event.target);
+    if (current < 0) return;
+    const destinations = {
+      ArrowDown: Math.min(current + 1, options.length - 1),
+      ArrowUp: Math.max(current - 1, 0),
+      Home: 0,
+      End: options.length - 1,
+    };
+    const destination = destinations[event.key];
+    if (typeof destination !== 'number') return;
+    event.preventDefault();
+    options[destination].focus();
+  });
+
+  control.addEventListener('focusout', event => {
+    if (!menu.hidden && !control.contains(event.relatedTarget)) closeMenu();
+  });
+  document.addEventListener('click', event => {
+    if (!menu.hidden && !control.contains(event.target)) closeMenu();
+  });
+  window.addEventListener('resize', positionMenu);
+
+  // The native select provides the choices and remains the source of the sort order.
+  select.addEventListener('change', syncSelection);
+  syncSelection();
+  select.closest('label').hidden = true;
+  trigger.hidden = false;
+}
 
 const catalogue = document.querySelector('#catalogue');
 if (catalogue) {
@@ -74,6 +280,7 @@ if (catalogue) {
     updateCatalogue();
   }));
   sort.addEventListener('change', updateCatalogue);
+  enhanceCatalogueSort(sort);
   query.addEventListener('input', updateCatalogue);
   search.addEventListener('submit', event => event.preventDefault());
   window.addEventListener('hashchange', showSearch);
