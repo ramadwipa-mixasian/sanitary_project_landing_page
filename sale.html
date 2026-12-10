@@ -7,28 +7,37 @@
   <title>Sale | H&amp;C</title>
   <link rel="stylesheet" href="assets/fonts/inter.css">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/site-footer.js" defer></script>
   <script src="assets/js/prototype.js" defer></script>
 </head>
 <body class="page-sale">
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="announcement"><div class="wrap announcement-inner"><span>Free Shipping on All Orders Over $199</span><span>30-Day Easy Returns</span><span>Need Help? <span class="divider">|</span> (888) 123-4567</span></div></div>
+<div class="announcement">
+  <div class="wrap announcement-inner">
+    <a href="products.html"><img src="assets/brand/catalogue.svg" width="14" height="14" alt=""><span>Browse the product catalogue</span></a>
+    <div class="announcement-links">
+      <a href="contact.html"><img src="assets/brand/contact.svg" width="14" height="14" alt=""><span>Contact</span></a>
+      <a href="mailto:sales@hnctowel.co.id"><img src="assets/brand/social-email.svg" width="14" height="14" alt=""><span>Email</span></a>
+    </div>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap navbar">
-    <a class="brand" href="index.html" aria-label="H&amp;C Home"><img src="assets/brand/hc-logo.png" alt="" ></a>
-    <button class="menu-toggle icon-button" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="index.html" aria-label="H&amp;C Home"><img src="assets/brand/hc-logo-hd.png" alt="" ></a>
     <nav id="main-nav" aria-label="Main navigation">
       <a href="index.html"><span class="nav-label">Home</span></a>
-      <a href="shop.html"><span class="nav-label">Shop</span><span class="nav-chevron" aria-hidden="true"></span></a>
-      <a href="collections.html"><span class="nav-label">Collections</span><span class="nav-chevron" aria-hidden="true"></span></a>
-      <a class="sale-link" href="sale.html" aria-current="page"><span class="nav-label">Sale</span></a>
       <a href="about.html"><span class="nav-label">About Us</span></a>
+      <a href="products.html"><span class="nav-label">Products</span></a>
+      <a href="clients.html"><span class="nav-label">Clients</span></a>
       <a href="contact.html"><span class="nav-label">Contact Us</span></a>
     </nav>
     <div class="utility">
-      <a class="icon-button" href="shop.html#search" aria-label="Search products"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
-      <a class="icon-button" href="contact.html" aria-label="Account help"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.5"/><path d="M4.5 21v-2a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v2"/></svg></a>
-      <button class="icon-button cart-button" type="button" aria-label="Open prototype cart"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 4h3l3 12h11l2-9H6"/></svg><span class="cart-count">0</span></button>
+      <form class="navbar-search" id="search" action="products.html#all-products" method="get" role="search">
+        <input id="product-query" type="search" name="q" aria-label="Search products" placeholder="Search products…" enterkeyhint="search" hidden>
+        <button class="icon-button search-toggle" type="submit" aria-label="Search products" aria-controls="product-query" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      </form>
     </div>
+    <button class="menu-toggle icon-button" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
 </header>
 <main id="main">
@@ -36,103 +45,54 @@
   <img src="assets/images/sale-hero.webp" alt="Close-up of navy striped towels" class="hero-photo" fetchpriority="high">
   <div class="wrap hero-content">
     <div class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Sale</span></div>
-    <h1>The linen sale</h1>
-    <p>Everyday favourites for the bath, bed, and guest room. Explore a selection of towels, robes, and finishing touches at reduced prices.</p>
-    <a class="button " href="shop.html">Browse all products</a>
+    <h1>Selected favourites</h1>
+    <p>Explore a selection of towels, robes, and finishing touches for the bath, bed, and guest room.</p>
+    <a class="button " href="products.html">Browse all products</a>
   </div>
-</section><section class="wrap sale-catalogue"><div class="section-top"><h2>Selected offers</h2><p>6 products · Illustrative prices in USD</p></div><div class="product-grid"><article class="product image-card" data-category="Towels" data-price="24">
-    <div class="product-photo card-media"><img src="assets/images/premium-bath-towel.webp" alt="Premium Cotton Bath Towel" loading="lazy"><span class="discount">−25%</span></div>
+</section><section class="wrap sale-catalogue"><div class="section-top"><h2>Bath and bed picks</h2></div><div class="product-grid"><article class="product image-card" data-specs='{"Material":"Cotton"}'>
+    <div class="product-photo card-media"><img src="assets/images/premium-bath-towel.webp" alt="Premium Cotton Bath Towel" loading="lazy"></div>
     <div class="product-info">
       <p class="eyebrow">Towels</p>
-      <h3>Premium Cotton Bath Towel</h3>
-      <p class="offer"><strong>$18.00</strong><del>$24.00</del></p>
+      <h3><button class="product-open" type="button" aria-haspopup="dialog" aria-controls="product-details">Premium Cotton Bath Towel</button></h3>
+      <p class="product-detail">A soft cotton towel for drying off after a bath or shower.</p>
     </div>
-  </article><article class="product image-card" data-category="Towels" data-price="32">
-    <div class="product-photo card-media"><img src="assets/images/striped-pool-towel.webp" alt="Striped Pool Towel" loading="lazy"><span class="discount">−25%</span></div>
+  </article><article class="product image-card" data-specs='{"Color":"Blue","Design":"Striped"}'>
+    <div class="product-photo card-media"><img src="assets/images/striped-pool-towel.webp" alt="Striped Pool Towel" loading="lazy"></div>
     <div class="product-info">
       <p class="eyebrow">Towels</p>
-      <h3>Striped Pool Towel</h3>
-      <p class="offer"><strong>$24.00</strong><del>$32.00</del></p>
+      <h3><button class="product-open" type="button" aria-haspopup="dialog" aria-controls="product-details">Striped Pool Towel</button></h3>
+      <p class="product-detail">A blue striped towel for pool days and weekends away.</p>
     </div>
-  </article><article class="product image-card" data-category="Bathrobes" data-price="68">
-    <div class="product-photo card-media"><img src="assets/images/terry-bathrobe.webp" alt="Classic Terry Bathrobe" loading="lazy"><span class="discount">−25%</span></div>
+  </article><article class="product image-card" data-specs='{"Type":"Terry wrap robe","Closure":"Tie belt"}'>
+    <div class="product-photo card-media"><img src="assets/images/terry-bathrobe.webp" alt="Classic Terry Bathrobe" loading="lazy"></div>
     <div class="product-info">
       <p class="eyebrow">Bathrobes</p>
-      <h3>Classic Terry Bathrobe</h3>
-      <p class="offer"><strong>$51.00</strong><del>$68.00</del></p>
+      <h3><button class="product-open" type="button" aria-haspopup="dialog" aria-controls="product-details">Classic Terry Bathrobe</button></h3>
+      <p class="product-detail">A wrap-front terry robe with a tie belt.</p>
     </div>
-  </article><article class="product image-card" data-category="Bath linens" data-price="22">
-    <div class="product-photo card-media"><img src="assets/images/cotton-bath-mat.webp" alt="Plush Cotton Bath Mat" loading="lazy"><span class="discount">−25%</span></div>
+  </article><article class="product image-card" data-specs='{"Material":"Cotton"}'>
+    <div class="product-photo card-media"><img src="assets/images/cotton-bath-mat.webp" alt="Plush Cotton Bath Mat" loading="lazy"></div>
     <div class="product-info">
       <p class="eyebrow">Bath linens</p>
-      <h3>Plush Cotton Bath Mat</h3>
-      <p class="offer"><strong>$16.50</strong><del>$22.00</del></p>
+      <h3><button class="product-open" type="button" aria-haspopup="dialog" aria-controls="product-details">Plush Cotton Bath Mat</button></h3>
+      <p class="product-detail">A plush cotton mat for stepping out of the bath or shower.</p>
     </div>
-  </article><article class="product image-card" data-category="Slippers" data-price="18">
-    <div class="product-photo card-media"><img src="assets/images/woven-guest-slippers.webp" alt="Woven Guest Slippers" loading="lazy"><span class="discount">−25%</span></div>
+  </article><article class="product image-card" data-specs='{"Design":"Woven upper with dark trim"}'>
+    <div class="product-photo card-media"><img src="assets/images/woven-guest-slippers.webp" alt="Woven Guest Slippers" loading="lazy"></div>
     <div class="product-info">
       <p class="eyebrow">Slippers</p>
-      <h3>Woven Guest Slippers</h3>
-      <p class="offer"><strong>$13.50</strong><del>$18.00</del></p>
+      <h3><button class="product-open" type="button" aria-haspopup="dialog" aria-controls="product-details">Woven Guest Slippers</button></h3>
+      <p class="product-detail">Guest slippers with woven uppers and dark trim.</p>
     </div>
-  </article><article class="product image-card" data-category="Bedding" data-price="36">
-    <div class="product-photo card-media"><img src="assets/images/cotton-pillow.webp" alt="Hotel Cotton Pillow" loading="lazy"><span class="discount">−25%</span></div>
+  </article><article class="product image-card" data-specs='{"Cover":"Smooth white cover"}'>
+    <div class="product-photo card-media"><img src="assets/images/cotton-pillow.webp" alt="Hotel Cotton Pillow" loading="lazy"></div>
     <div class="product-info">
       <p class="eyebrow">Bedding</p>
-      <h3>Hotel Cotton Pillow</h3>
-      <p class="offer"><strong>$27.00</strong><del>$36.00</del></p>
+      <h3><button class="product-open" type="button" aria-haspopup="dialog" aria-controls="product-details">Hotel Cotton Pillow</button></h3>
+      <p class="product-detail">A pillow with a smooth white cover for everyday or guest beds.</p>
     </div>
   </article></div></section>
 </main>
-<footer>
-  <div class="wrap footer-columns">
-    <div class="footer-brand">
-      <a class="brand" href="index.html" aria-label="H&amp;C Home"><img src="assets/brand/hc-logo.png" alt="" ></a>
-      <p>Towels, robes, and bed linen for the rooms you use every day.</p>
-      <div class="social" role="group" aria-label="Social channels and email">
-        <img src="assets/brand/social-instagram.svg" width="20" height="20" alt="Instagram">
-        <img src="assets/brand/social-facebook.svg" width="20" height="20" alt="Facebook">
-        <img src="assets/brand/social-tiktok.svg" width="20" height="20" alt="TikTok">
-        <img src="assets/brand/social-email.svg" width="20" height="20" alt="Email">
-      </div>
-    </div>
-    <div>
-      <h2>Shop</h2>
-      <ul>
-        <li><a href="shop.html">All Products</a></li>
-        <li><a href="collections.html">Collections</a></li>
-        <li><a href="rooms.html">Rooms</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>About</h2>
-      <ul>
-        <li><a href="about.html">Our Story</a></li>
-        <li><span>Sustainability</span></li>
-        <li><a href="about.html#materials">Our Materials</a></li>
-        <li><a href="inspiration.html">Blog</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </div>
-    <div class="footer-care">
-      <h2>Customer Care</h2>
-      <ul>
-        <li><span>Track Order</span></li>
-        <li><span>Returns &amp; Exchanges</span></li>
-        <li><a href="index.html#shipping-info">Shipping Info</a></li>
-        <li><span>FAQs</span></li>
-        <li><span>Privacy Policy</span></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom"><div class="wrap"><span>© H&amp;C. All rights reserved.</span><span>Weaving quality into textiles.</span></div></div>
-</footer>
-<dialog class="cart-dialog" aria-labelledby="cart-title">
-  <div class="cart-title"><h2 id="cart-title">Your cart</h2><form method="dialog"><button class="icon-button" aria-label="Close cart">×</button></form></div>
-  <div class="cart-items"></div>
-  <p class="cart-total" hidden></p>
-  <p class="cart-note">Prototype cart · prices are illustrative.</p>
-</dialog>
-<p class="toast" role="status" hidden></p>
+<footer data-site-footer></footer>
 </body>
 </html>
